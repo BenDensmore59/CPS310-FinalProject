@@ -5,6 +5,7 @@ import random
 from recipe_utils import (
     Search_by_Ingredient,
     filter_by_category,
+    grocery_list,
     load_config,
     load_recipes,
     search_by_name,
@@ -78,7 +79,8 @@ def main():
         print("4. View recipe details")
         print("5. Search recipes by ingredient")
         print("6. Suggest a random meal")
-        print("7. Exit")
+        print("7. Create grocery list")
+        print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -98,10 +100,22 @@ def main():
         elif choice == "6":
             Random_Meal_Suggestion(recipes)
         elif choice == "7":
+            ingredients = grocery_list(recipes)
+            print("\nGrocery List")
+            print("------------")
+            if not ingredients:
+                print("No ingredients found.")
+            else:
+                for ingredient in ingredients:
+                    print(
+                        f"- {ingredient['quantity']} {ingredient['unit']} "
+                        f"{ingredient['name']}"
+                    )
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-7.")
+            print("Invalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":

@@ -46,3 +46,25 @@ def filter_by_category(recipes, category):
         for recipe in recipes
         if recipe["category"].lower() == category
     ]
+
+
+def grocery_list(recipes):
+    """Return a consolidated grocery list for the provided recipes."""
+    ingredients_by_key = {}
+
+    for recipe in recipes:
+        for ingredient in recipe["ingredients"]:
+            name = ingredient["name"]
+            unit = ingredient["unit"]
+            key = (name.casefold(), unit.casefold())
+
+            if key in ingredients_by_key:
+                ingredients_by_key[key]["quantity"] += ingredient["quantity"]
+            else:
+                ingredients_by_key[key] = {
+                    "name": name,
+                    "quantity": ingredient["quantity"],
+                    "unit": unit,
+                }
+
+    return list(ingredients_by_key.values())
