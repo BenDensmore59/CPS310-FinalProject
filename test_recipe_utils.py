@@ -6,6 +6,7 @@ import app
 from recipe_utils import (
     Search_by_Ingredient,
     filter_by_category,
+    grocery_list,
     load_config,
     load_recipes,
     search_by_name,
@@ -131,3 +132,30 @@ def test_load_recipes_reads_json(tmp_path):
     ]
     recipe_file.write_text(json.dumps(sample), encoding="utf-8")
     assert load_recipes(recipe_file) == sample
+
+
+def test_grocery_list_combines_matching_ingredients_and_preserves_units():
+    recipes = [
+        {
+            "ingredients": [
+                {"name": "Tomato", "quantity": 2, "unit": "cups"},
+                {"name": "Salt", "quantity": 1, "unit": "tsp"},
+            ]
+        },
+        {
+            "ingredients": [
+                {"name": "tomato", "quantity": 3, "unit": "CUPS"},
+                {"name": "Tomato", "quantity": 1, "unit": "whole"},
+            ]
+        },
+    ]
+
+    assert grocery_list(recipes) == [
+        {"name": "Tomato", "quantity": 5, "unit": "cups"},
+        {"name": "Salt", "quantity": 1, "unit": "tsp"},
+        {"name": "Tomato", "quantity": 1, "unit": "whole"},
+    ]
+
+
+def test_grocery_list_returns_empty_list_when_there_are_no_recipes():
+    assert grocery_list([]) == []
