@@ -3,9 +3,9 @@ name: Python Tests
 
 on:
   push:
-    branches: [Main]
+    branches: [main]
   pull_request:
-    branches: [Main]
+    branches: [main]
 
 jobs:
   test:
